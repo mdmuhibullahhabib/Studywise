@@ -30,7 +30,7 @@ export function BookConversationBottomBanner({
           sizes="100vw"
           className="object-cover object-[70%_center] sm:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF9]/95 via-[#FAFBF9]/85 via-45% to-transparent lg:w-[65%]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAFBF9]/95 via-[#FAFBF9]/90 to-[#FAFBF9]/40 sm:bg-gradient-to-r sm:from-[#FAFBF9]/95 sm:via-[#FAFBF9]/85 sm:via-45% sm:to-transparent lg:w-[65%]" />
       </div>
 
       <div className="relative z-10 flex min-h-[340px] sm:min-h-[380px] w-full flex-col justify-center p-8 sm:p-12 lg:p-16">

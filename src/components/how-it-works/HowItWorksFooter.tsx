@@ -4,7 +4,7 @@ import { MessageCircle, Globe, Twitter, Linkedin } from "lucide-react";
 export function HowItWorksFooter() {
   return (
     <footer className="w-full border-t border-[#E8ECE9] bg-[#FAFBF9] pt-14 pb-8 text-xs text-[#63746C]">
-      <div className="mx-auto w-full max-w-[1920px] px-6 sm:px-12 lg:px-16 xl:px-24">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
           {/* Brand Info & Socials */}

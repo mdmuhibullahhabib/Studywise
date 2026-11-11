@@ -38,7 +38,7 @@ export function FinalCTA() {
       </motion.div>
 
       {/* Centered Content Container */}
-      <div className="relative z-10 mx-auto flex w-11/12 max-w-7xl flex-col items-center justify-center px-4 text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-center">
         
         {/* max-w-3xl সরিয়ে max-w-5xl এবং w-full flex flex-col items-center করা হয়েছে */}
         <motion.div

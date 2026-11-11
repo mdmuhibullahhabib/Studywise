@@ -7,17 +7,16 @@ import { Menu, X, LayoutDashboard, User, Settings, LogOut, MessageSquare } from 
 import { Avatar } from "@/components/ui/avatar";
 
 const NAV_LINKS = [
-  { href: "/mentors", label: "Find a mentor" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/become-a-mentor", label: "Become a mentor" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/faq", label: "FAQ" }
+  { href: "/", label: "Home" },
+  { href: "/mentors", label: "Mentors" },
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/resources", label: "Resources" },
+  { href: "/become-a-mentor", label: "Become a Mentor" },
 ];
 
 const ROLE_PATHS = {
   STUDENT: { dashboard: "/student/dashboard", messages: "/student/messages", profile: "/student/profile", settings: "/student/settings" },
   MENTOR: { dashboard: "/mentor/dashboard", messages: "/mentor/messages", profile: "/mentor/profile", settings: "/mentor/settings" },
-  // ADMIN: { dashboard: "/admin/dashboard", messages: "/admin/dashboard", profile: "/admin/settings", settings: "/admin/settings" }
   ADMIN: { dashboard: "/admin/dashboard", messages: "/admin/messages", profile: "/admin/profile", settings: "/admin/settings" }
 } as const;
 
@@ -35,7 +34,7 @@ export function PublicMobileNav() {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         onClick={() => setOpen(true)}
         aria-label="Open menu"

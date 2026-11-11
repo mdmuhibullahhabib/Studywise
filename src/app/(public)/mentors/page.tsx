@@ -57,8 +57,8 @@ export default async function MentorsPage({ searchParams }: MentorsPageProps) {
       <MentorsHero initialSearch={q} />
 
       {/* 2. Main Content Grid */}
-      <div className="relative z-10 mx-auto mt-10 w-10/12 sm:mt-14">
-        <div className="mx-auto max-w-[1920px] px-5 sm:px-10 lg:px-16 xl:px-24">
+      <div className="relative z-10 mx-auto mt-8 w-full max-w-7xl px-4 sm:mt-12 sm:px-6 lg:px-8">
+        <div>
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             
             {/* Sidebar Filters */}

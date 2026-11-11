@@ -38,8 +38,8 @@ const STORIES = [
 export function StudentStoriesSection() {
   return (
     <section className="relative w-full overflow-hidden border-t border-[#EAEFEA] bg-[#FAFBF9] py-16 lg:py-20">
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] flex-col px-5 sm:px-10 lg:px-16 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-full w-full flex-col">
           
           <div className="flex flex-col justify-between gap-4 border-b border-[#E0E8E3] pb-6 sm:flex-row sm:items-end">
             <div className="max-w-xl">

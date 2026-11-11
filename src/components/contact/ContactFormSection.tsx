@@ -19,8 +19,8 @@ export function ContactFormSection() {
 
   return (
     <section className="relative w-full overflow-hidden border-t border-[#EAEFEA] bg-[#FAFBF9] py-20 lg:py-28">
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] items-center px-5 sm:px-10 lg:px-16 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-full w-full items-center">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20 w-full">
             
             {/* ================= LEFT COLUMN ================= */}

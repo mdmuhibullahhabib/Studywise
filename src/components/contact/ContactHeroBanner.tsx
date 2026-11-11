@@ -18,11 +18,11 @@ export function ContactHeroBanner() {
           sizes="100vw"
           className="object-cover object-[78%_center] sm:object-[72%_center] lg:object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF9] via-[#FAFBF9]/90 via-45% to-transparent sm:via-[#FAFBF9]/85 lg:via-[#FAFBF9]/75 lg:w-[65%]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAFBF9]/95 via-[#FAFBF9]/90 to-[#FAFBF9]/40 sm:bg-gradient-to-r sm:from-[#FAFBF9] sm:via-[#FAFBF9]/85 sm:via-45% sm:to-transparent lg:via-[#FAFBF9]/75 lg:w-[65%]" />
       </div>
 
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] items-center px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-full w-full items-center py-14 sm:py-18 lg:py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

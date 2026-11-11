@@ -30,9 +30,8 @@ const JOURNEY_STEPS = [
 
 export function StudentJourney() {
   return (
-    <section className="relative w-full overflow-hidden border-t border-[#EAEFEA] bg-[#FAFBF9] py-20 lg:py-28">
-      {/* গ্লোবাল রেসপনসিভ কন্টেইনার */}
-      <div className="mx-auto w-11/12 max-w-7xl">
+    <section className="relative w-full overflow-hidden border-t border-[#EAEFEA] bg-[#FAFBF9] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
 
           {/* Left Column: Eyebrow, Main Heading & Timeline Steps */}

@@ -15,8 +15,8 @@ export function AboutCTASection() {
   return (
     <section className="relative w-full overflow-hidden border-t border-[#EAEFEA] bg-[#FAFBF9] py-20 lg:py-28">
       {/* ================= EXACT FIXED LAYOUT CONTAINER ================= */}
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] items-center px-5 sm:px-10 lg:px-16 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-full w-full items-center">
           
           {/* ================= FULL ROUNDED CARD BANNER ================= */}
           <div className="relative flex min-h-[380px] w-full items-center overflow-hidden rounded-3xl border border-[#E7ECE8] shadow-[0_12px_36px_rgba(0,0,0,0.04)] sm:min-h-[420px] lg:min-h-[460px]">
@@ -31,7 +31,7 @@ export function AboutCTASection() {
                 className="object-cover object-[70%_center] sm:object-[68%_center] lg:object-center"
               />
               {/* Subtle professional gradient: Light touch behind text, completely revealing the scenery */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF9]/90 via-[#FAFBF9]/45 via-45% to-transparent lg:w-[65%]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#FAFBF9]/95 via-[#FAFBF9]/85 to-[#FAFBF9]/40 sm:bg-gradient-to-r sm:from-[#FAFBF9]/92 sm:via-[#FAFBF9]/65 sm:via-50% sm:to-transparent lg:w-[65%]" />
             </div>
 
             {/* Banner Inner Content: Vertically Centered */}

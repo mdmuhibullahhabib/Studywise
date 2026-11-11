@@ -7,8 +7,8 @@ import { ArrowRight } from "lucide-react";
 
 export function ExploreDestinations() {
   return (
-    <section className="w-full bg-[#FFFFFF] py-20 lg:py-[100px]">
-      <div className="mx-auto w-10/12 px-6 sm:px-12 lg:px-16 xl:px-24">
+    <section className="w-full bg-[#FFFFFF] py-16 sm:py-20 lg:py-[100px]">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
         <div className="max-w-2xl">

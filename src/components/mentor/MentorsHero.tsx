@@ -36,8 +36,8 @@ export function MentorsHero({ initialSearch = "" }: MentorsHeroProps) {
       </div>
 
       {/* Container */}
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] items-center px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-full w-full items-center py-12 sm:py-16 lg:py-20">
           
           <div className="w-full max-w-xl lg:max-w-2xl">
             {/* Eyebrow */}

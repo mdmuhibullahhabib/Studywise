@@ -53,9 +53,9 @@ export default async function MentorProfilePage({ params }: MentorProfilePagePro
 
   return (
     <main className="min-h-screen w-full bg-[#FAFBF9] pb-20 text-[#0F1E17]">
-      {/* 10/12 Width Container Shell with Responsive Padding */}
-      <div className="relative z-10 mx-auto w-10/12 pt-8 sm:pt-12 lg:pt-16">
-        <div className="mx-auto max-w-[1920px] px-5 sm:px-10 lg:px-16 xl:px-24">
+      {/* Responsive Container Shell */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 sm:pt-10 lg:px-8 lg:pt-14">
+        <div>
           
           {/* Top Hero Section: Profile Header (8 cols) + Sticky Quick-Book Widget (4 cols) */}
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">

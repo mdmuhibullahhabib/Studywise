@@ -39,11 +39,11 @@ export function ResourcesHero() {
           sizes="100vw"
           className="object-cover object-[78%_center] lg:object-[82%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF9]/95 via-[#FAFBF9]/55 via-50% to-transparent lg:w-[70%]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAFBF9]/95 via-[#FAFBF9]/88 to-[#FAFBF9]/40 sm:bg-gradient-to-r sm:from-[#FAFBF9]/95 sm:via-[#FAFBF9]/65 sm:via-50% sm:to-transparent lg:w-[70%]" />
       </div>
 
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] flex-col justify-center px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-full w-full flex-col justify-center py-14 sm:py-18 lg:py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

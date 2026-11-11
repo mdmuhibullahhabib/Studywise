@@ -22,9 +22,8 @@ export function HowItWorksHero() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF9]/95 via-[#FAFBF9]/60 via-45% to-transparent lg:w-[65%]" />
       </div>
 
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] items-center px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24 xl:px-24">
-          <motion.div
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
@@ -65,7 +64,6 @@ export function HowItWorksHero() {
               </Link>
             </div>
           </motion.div>
-        </div>
       </div>
     </section>
   );

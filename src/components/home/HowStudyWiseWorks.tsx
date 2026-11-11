@@ -25,9 +25,8 @@ const STEPS = [
 
 export function HowStudyWiseWorks() {
   return (
-    <section className="relative w-full overflow-hidden border-t border-[#EAEFEA] bg-[#FAFBF9] py-20 lg:py-28">
-      {/* গ্লোবাল রেসপনসিভ কন্টেইনার */}
-      <div className="mx-auto w-11/12 max-w-7xl">
+    <section className="relative w-full overflow-hidden border-t border-[#EAEFEA] bg-[#FAFBF9] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
           
           {/* Left: Matched Visual Container (col-span-6 সমান স্পেসের জন্য) */}

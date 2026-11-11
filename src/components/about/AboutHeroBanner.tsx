@@ -18,12 +18,12 @@ export function AboutHeroBanner() {
           className="object-cover object-[65%_center] sm:object-[60%_center] lg:object-center"
         />
         {/* Shudhu left side-e text-er pichone olpo shadow/opacity, baki sob clear transparent */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent w-full lg:w-[65%]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-transparent sm:bg-gradient-to-r sm:from-black/65 sm:via-black/30 sm:to-transparent w-full lg:w-[65%]" />
       </div>
 
       {/* ================= EXACT FIXED LAYOUT CONTAINER ================= */}
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] items-center px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-full w-full items-center py-14 sm:py-18 lg:py-24">
           
           {/* Left Column: Heading & Content */}
           <motion.div

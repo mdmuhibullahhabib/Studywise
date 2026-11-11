@@ -103,7 +103,7 @@ export default async function BookSessionPage({ params }: PageProps) {
     <main className="min-h-screen w-full bg-[#FAFBF9] pb-24">
       {/* Top Navbar */}
       <header className="w-full border-b border-[#EAEFEA] bg-white">
-        <div className="mx-auto flex h-16 w-full max-w-[1920px] items-center justify-between px-6 sm:px-12 lg:px-16 xl:px-24">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="font-serif text-xl font-bold tracking-tight text-[#0F1E17]">
             StudyWise[cite: 13]
           </Link>
@@ -115,7 +115,7 @@ export default async function BookSessionPage({ params }: PageProps) {
       </header>
 
       {/* Main Container */}
-      <div className="mx-auto mt-8 w-full max-w-[1920px] px-6 sm:mt-12 sm:px-12 lg:px-16 xl:px-24">
+      <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:mt-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           
           {/* Left Column (4 Cols) */}

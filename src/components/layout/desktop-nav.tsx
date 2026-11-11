@@ -12,7 +12,7 @@ export function DesktopNav({ links }: { links: NavLink[] }) {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Primary">
+    <nav className="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Primary">
       {links.map((link) => {
         const isActive =
           pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
@@ -21,7 +21,7 @@ export function DesktopNav({ links }: { links: NavLink[] }) {
           <Link
             key={link.href}
             href={link.href}
-            className={`group relative py-2 text-[14px] font-bold tracking-tight transition-colors duration-200 ${
+            className={`group relative whitespace-nowrap py-2 text-[13px] xl:text-[14px] font-bold tracking-tight transition-colors duration-200 ${
               isActive
                 ? "text-[#36887F]"
                 : "text-[#162E34] hover:text-[#36887F]"

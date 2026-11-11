@@ -76,7 +76,7 @@ export function MentorsGridWithSort({
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[13px] font-medium text-[#708078]">Sort by:</span>
 
-          <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#DCE4DF] bg-[#F2F6F4] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-2xl sm:rounded-full border border-[#DCE4DF] bg-[#F2F6F4] p-1 w-full sm:w-auto">
             {sortOptions.map((item) => {
               const active = currentSort === item.key;
               const Icon = item.icon;
@@ -85,7 +85,7 @@ export function MentorsGridWithSort({
                   key={item.key}
                   type="button"
                   onClick={() => handleSortChange(item.key)}
-                  className={`flex h-[34px] items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-all duration-200 active:scale-95 ${
+                  className={`flex h-[34px] flex-1 sm:flex-initial justify-center items-center gap-1.5 rounded-xl sm:rounded-full px-3 text-[12px] sm:text-[12.5px] font-semibold transition-all duration-200 active:scale-95 whitespace-nowrap ${
                     active
                       ? "bg-[#1C3E30] text-white shadow-xs"
                       : "text-[#556960] hover:text-[#0F1E17]"

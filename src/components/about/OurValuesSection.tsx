@@ -37,8 +37,8 @@ export function OurValuesSection() {
   return (
     <section className="relative w-full overflow-hidden border-t border-[#EAEFEA] bg-[#FAFBF9] py-20 lg:py-28">
       {/* ================= EXACT FIXED LAYOUT CONTAINER ================= */}
-      <div className="relative z-10 mx-auto w-10/12">
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] flex-col px-5 sm:px-10 lg:px-16 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-full w-full flex-col">
           
           {/* Section Header */}
           <div className="max-w-2xl">

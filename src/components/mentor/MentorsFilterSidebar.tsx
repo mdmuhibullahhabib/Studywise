@@ -46,9 +46,9 @@ export function MentorsFilterSidebar({
         {currentQ && <input type="hidden" name="q" value={currentQ} />}
         {currentSort && <input type="hidden" name="sort" value={currentSort} />}
 
-        <div className="mt-5 space-y-5 text-[14px]">
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:gap-0 lg:space-y-5 text-[14px]">
           {/* Destination */}
-          <div className="border-b border-[#EAEFEA] pb-5">
+          <div className="border-b border-[#EAEFEA] pb-4 sm:border-b-0 sm:border-r sm:pr-4 sm:pb-0 lg:border-r-0 lg:border-b lg:pb-5 lg:pr-0">
             <label className="flex items-center gap-2 font-semibold text-[#0F1E17]">
               <Globe className="h-4 w-4 text-[#36887F]" />
               <span>Destination</span>
@@ -69,7 +69,7 @@ export function MentorsFilterSidebar({
           </div>
 
           {/* Field of Study */}
-          <div className="border-b border-[#EAEFEA] pb-5">
+          <div className="border-b border-[#EAEFEA] pb-4 sm:border-b-0 sm:border-r sm:pr-4 sm:pb-0 lg:border-r-0 lg:border-b lg:pb-5 lg:pr-0">
             <label className="flex items-center gap-2 font-semibold text-[#0F1E17]">
               <BookOpen className="h-4 w-4 text-[#36887F]" />
               <span>Field of Study</span>
