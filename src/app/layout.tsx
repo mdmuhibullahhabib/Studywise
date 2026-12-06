@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import { AuthSessionProvider } from "@/components/providers/session-provider";
+import { ProjectInfoPopup } from "@/components/portfolio/ProjectInfoPopup";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </div>
         </AuthSessionProvider>
+        <ProjectInfoPopup />
       </body>
     </html>
   );

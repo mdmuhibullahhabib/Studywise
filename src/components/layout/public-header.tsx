@@ -6,7 +6,7 @@ import { getUnreadMessageCount } from "@/lib/unread";
 import { PublicMobileNav } from "./public-mobile-nav";
 import { AccountMenu } from "./account-menu";
 import { DesktopNav } from "./desktop-nav";
-import Logo from "../../../public/images/logo/Logo.png";
+import Logo from "../../../public/images/logo/studywise_logo.png";
 
 const NAV_LINKS = [
   { href: "/", label: "HOME" },

@@ -77,12 +77,10 @@ function Counter({
 
 export function UniversityBar() {
   return (
-    <section className="relative isolate w-full overflow-hidden border-y border-[#E7EDE9] bg-[#FAFBF8] py-12 sm:py-14 lg:py-16">
+    <section className="relative isolate w-full  overflow-hidden border-y border-[#E7EDE9] bg-[#FAFBF8] py-12 sm:py-14 lg:py-16">
       {/* Soft background accents */}
       <div className="pointer-events-none absolute -left-24 top-1/2 -z-10 h-64 w-64 -translate-y-1/2 rounded-full bg-[#38897D]/[0.06] blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 top-1/2 -z-10 h-64 w-64 -translate-y-1/2 rounded-full bg-[#38897D]/[0.05] blur-3xl" />
-
-      <div className="mx-auto w-[90%] max-w-[1440px]">
+      <div className=" mx-auto w-full max-w-7xl">
         <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-[1fr_auto_1.25fr_auto_1fr] lg:gap-8 xl:gap-10">
           {/* Section heading */}
           <motion.div
