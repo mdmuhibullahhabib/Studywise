@@ -6,6 +6,7 @@ export interface MentorSearchFilters {
   subject?: string;
   minRating?: number;
   q?: string;
+  take?: number;
 }
 
 function toCardData(profile: {
@@ -14,7 +15,10 @@ function toCardData(profile: {
   title: string | null;
   country: string | null;
   university: string | null;
+  studyLevel?: string | null;
+  bio?: string | null;
   expertise: string[];
+  subjects?: string[];
   ratingAverage: unknown;
   ratingCount: number;
   verified: boolean;
@@ -30,7 +34,10 @@ function toCardData(profile: {
     avatarUrl: profile.user.avatarUrl,
     country: profile.country,
     university: profile.university,
+    studyLevel: profile.studyLevel,
+    bio: profile.bio,
     expertise: profile.expertise,
+    subjects: profile.subjects ?? [],
     ratingAverage: Number(profile.ratingAverage),
     ratingCount: profile.ratingCount,
     sessionCount: profile._count?.bookings,
@@ -59,7 +66,7 @@ export const MentorService = {
       },
       include: CARD_INCLUDE,
       orderBy: { ratingAverage: "desc" },
-      take: 30
+      take: filters.take ?? 200
     });
 
     return profiles.map(toCardData);

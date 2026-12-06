@@ -1,15 +1,48 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Search, Users, GraduationCap, Star } from "lucide-react";
 import BANNER_IMAGE from "../../../public/images/mentor/mentor_banner.png";
 
 interface MentorsHeroProps {
   initialSearch?: string;
+  searchQuery?: string;
+  currentCountry?: string;
+  currentSubject?: string;
+  onSearchChange?: (q: string) => void;
+  onCountryToggle?: (country: string) => void;
+  onSubjectToggle?: (subject: string) => void;
 }
 
-export function MentorsHero({ initialSearch = "" }: MentorsHeroProps) {
+const DESTINATION_TAG_MAP: Record<string, string> = {
+  "United Kingdom": "UK",
+  Canada: "Canada",
+  Germany: "Germany",
+  Australia: "Australia",
+};
+
+const SUBJECT_TAG_SET = new Set(["Computer Science"]);
+
+export function MentorsHero({
+  initialSearch = "",
+  searchQuery,
+  currentCountry = "",
+  currentSubject = "",
+  onSearchChange,
+  onCountryToggle,
+  onSubjectToggle,
+}: MentorsHeroProps) {
+  const [localSearch, setLocalSearch] = useState(searchQuery ?? initialSearch);
+
+  useEffect(() => {
+    if (searchQuery !== undefined) {
+      setLocalSearch(searchQuery);
+    }
+  }, [searchQuery]);
+
+  const effectiveSearch = searchQuery !== undefined ? searchQuery : localSearch;
+
   const popularTags = [
     "Computer Science",
     "United Kingdom",
@@ -18,6 +51,43 @@ export function MentorsHero({ initialSearch = "" }: MentorsHeroProps) {
     "Germany",
     "Australia",
   ];
+
+  const handleInputChange = (val: string) => {
+    setLocalSearch(val);
+    onSearchChange?.(val);
+  };
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    onSearchChange?.(effectiveSearch.trim());
+  };
+
+  const isTagActive = (tag: string): boolean => {
+    const mappedCountry = DESTINATION_TAG_MAP[tag];
+    if (mappedCountry) {
+      return currentCountry.toLowerCase() === mappedCountry.toLowerCase();
+    }
+    if (SUBJECT_TAG_SET.has(tag)) {
+      return currentSubject.toLowerCase() === tag.toLowerCase();
+    }
+    return effectiveSearch.trim().toLowerCase() === tag.toLowerCase();
+  };
+
+  const handleTagClick = (tag: string) => {
+    const mappedCountry = DESTINATION_TAG_MAP[tag];
+    if (mappedCountry && onCountryToggle) {
+      onCountryToggle(
+        currentCountry.toLowerCase() === mappedCountry.toLowerCase() ? "" : mappedCountry
+      );
+      return;
+    }
+    if (SUBJECT_TAG_SET.has(tag) && onSubjectToggle) {
+      onSubjectToggle(currentSubject.toLowerCase() === tag.toLowerCase() ? "" : tag);
+      return;
+    }
+    const nextQ = effectiveSearch.trim().toLowerCase() === tag.toLowerCase() ? "" : tag;
+    handleInputChange(nextQ);
+  };
 
   return (
     <section className="relative flex min-h-[500px] w-full items-center overflow-hidden border-b border-[#E8ECE9] bg-[#FAFBF9] lg:min-h-[560px]">
@@ -62,8 +132,7 @@ export function MentorsHero({ initialSearch = "" }: MentorsHeroProps) {
 
             {/* Modern Search Bar */}
             <form
-              method="get"
-              action="/mentors"
+              onSubmit={handleFormSubmit}
               className="relative mt-7 flex w-full max-w-xl items-center rounded-full border border-neutral-200/90 bg-white p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-all focus-within:border-[#36887F] focus-within:shadow-[0_8px_30px_rgba(54,136,127,0.14)]"
             >
               <div className="flex flex-1 items-center pl-4 sm:pl-5">
@@ -71,7 +140,8 @@ export function MentorsHero({ initialSearch = "" }: MentorsHeroProps) {
                 <input
                   type="text"
                   name="q"
-                  defaultValue={initialSearch}
+                  value={effectiveSearch}
+                  onChange={(e) => handleInputChange(e.target.value)}
                   placeholder="Search by university, country, subject or name..."
                   className="w-full bg-transparent px-3 py-2.5 text-[14px] text-[#0F1E17] placeholder-[#8FA097] focus:outline-none sm:text-[15px]"
                 />
@@ -90,15 +160,24 @@ export function MentorsHero({ initialSearch = "" }: MentorsHeroProps) {
             {/* Popular Quick Tags */}
             <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px]">
               <span className="font-medium text-[#708078]">Popular:</span>
-              {popularTags.map((tag) => (
-                <Link
-                  key={tag}
-                  href={`/mentors?q=${encodeURIComponent(tag)}`}
-                  className="rounded-full border border-[#DCE4DF] bg-white/80 px-2.5 py-0.5 text-[12px] font-medium text-[#384C42] transition-colors hover:border-[#36887F] hover:bg-[#EBF4F0] hover:text-[#1C3E30]"
-                >
-                  {tag}
-                </Link>
-              ))}
+              {popularTags.map((tag) => {
+                const active = isTagActive(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleTagClick(tag)}
+                    className={`rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors ${
+                      active
+                        ? "border-[#36887F] bg-[#EBF4F0] text-[#1C3E30]"
+                        : "border-[#DCE4DF] bg-white/80 text-[#384C42] hover:border-[#36887F] hover:bg-[#EBF4F0] hover:text-[#1C3E30]"
+                    }`}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Trust Stats Bar */}

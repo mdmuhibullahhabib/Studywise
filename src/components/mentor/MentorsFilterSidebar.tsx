@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Globe, BookOpen, Star } from "lucide-react";
 
 interface MentorsFilterSidebarProps {
@@ -8,55 +7,55 @@ interface MentorsFilterSidebarProps {
   currentRating?: string;
   currentCountry?: string;
   currentQ?: string;
-  currentSort?: string;
+  onSubjectChange?: (subject: string) => void;
+  onRatingChange?: (rating: string) => void;
+  onCountryChange?: (country: string) => void;
+  onResetAll?: () => void;
 }
 
 export function MentorsFilterSidebar({
-  currentSubject,
-  currentRating,
-  currentCountry,
-  currentQ,
-  currentSort,
+  currentSubject = "",
+  currentRating = "",
+  currentCountry = "",
+  currentQ = "",
+  onSubjectChange,
+  onRatingChange,
+  onCountryChange,
+  onResetAll,
 }: MentorsFilterSidebarProps) {
   const hasFilters = Boolean(currentSubject || currentRating || currentCountry || currentQ);
 
-  const submitForm = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    e.target.form?.requestSubmit();
-  };
-
   return (
     <aside aria-label="Filters" className="w-full">
-      <form
-        method="get"
-        action="/mentors"
-        className="rounded-3xl border border-[#E7ECE8] bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.03)]"
-      >
+      <div className="rounded-3xl border border-[#E7ECE8] bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
         <div className="flex items-center justify-between border-b border-[#EAEFEA] pb-4">
           <span className="font-serif text-[17px] font-bold text-[#0F1E17]">Filters</span>
           {hasFilters && (
-            <Link
-              href="/mentors"
+            <button
+              type="button"
+              onClick={onResetAll}
               className="text-[12px] font-semibold text-[#36887F] hover:underline"
             >
               Reset all
-            </Link>
+            </button>
           )}
         </div>
-
-        {currentQ && <input type="hidden" name="q" value={currentQ} />}
-        {currentSort && <input type="hidden" name="sort" value={currentSort} />}
 
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:gap-0 lg:space-y-5 text-[14px]">
           {/* Destination */}
           <div className="border-b border-[#EAEFEA] pb-4 sm:border-b-0 sm:border-r sm:pr-4 sm:pb-0 lg:border-r-0 lg:border-b lg:pb-5 lg:pr-0">
-            <label className="flex items-center gap-2 font-semibold text-[#0F1E17]">
+            <label
+              htmlFor="mentor-filter-country"
+              className="flex items-center gap-2 font-semibold text-[#0F1E17]"
+            >
               <Globe className="h-4 w-4 text-[#36887F]" />
               <span>Destination</span>
             </label>
             <select
+              id="mentor-filter-country"
               name="country"
-              defaultValue={currentCountry ?? ""}
-              onChange={submitForm}
+              value={currentCountry}
+              onChange={(e) => onCountryChange?.(e.target.value)}
               className="mt-2.5 h-[42px] w-full rounded-2xl border border-[#D5DCD7] bg-[#FAFBF9] px-3 text-[14px] text-[#0F1E17] transition-all focus:border-[#36887F] focus:outline-none"
             >
               <option value="">All Destinations</option>
@@ -70,14 +69,18 @@ export function MentorsFilterSidebar({
 
           {/* Field of Study */}
           <div className="border-b border-[#EAEFEA] pb-4 sm:border-b-0 sm:border-r sm:pr-4 sm:pb-0 lg:border-r-0 lg:border-b lg:pb-5 lg:pr-0">
-            <label className="flex items-center gap-2 font-semibold text-[#0F1E17]">
+            <label
+              htmlFor="mentor-filter-subject"
+              className="flex items-center gap-2 font-semibold text-[#0F1E17]"
+            >
               <BookOpen className="h-4 w-4 text-[#36887F]" />
               <span>Field of Study</span>
             </label>
             <select
+              id="mentor-filter-subject"
               name="subject"
-              defaultValue={currentSubject ?? ""}
-              onChange={submitForm}
+              value={currentSubject}
+              onChange={(e) => onSubjectChange?.(e.target.value)}
               className="mt-2.5 h-[42px] w-full rounded-2xl border border-[#D5DCD7] bg-[#FAFBF9] px-3 text-[14px] text-[#0F1E17] transition-all focus:border-[#36887F] focus:outline-none"
             >
               <option value="">All Subjects</option>
@@ -91,14 +94,18 @@ export function MentorsFilterSidebar({
 
           {/* Minimum Rating */}
           <div>
-            <label className="flex items-center gap-2 font-semibold text-[#0F1E17]">
+            <label
+              htmlFor="mentor-filter-rating"
+              className="flex items-center gap-2 font-semibold text-[#0F1E17]"
+            >
               <Star className="h-4 w-4 text-[#36887F]" />
               <span>Minimum Rating</span>
             </label>
             <select
+              id="mentor-filter-rating"
               name="rating"
-              defaultValue={currentRating ?? ""}
-              onChange={submitForm}
+              value={currentRating}
+              onChange={(e) => onRatingChange?.(e.target.value)}
               className="mt-2.5 h-[42px] w-full rounded-2xl border border-[#D5DCD7] bg-[#FAFBF9] px-3 text-[14px] text-[#0F1E17] transition-all focus:border-[#36887F] focus:outline-none"
             >
               <option value="">Any Rating</option>
@@ -108,7 +115,7 @@ export function MentorsFilterSidebar({
             </select>
           </div>
         </div>
-      </form>
+      </div>
     </aside>
   );
 }

@@ -10,7 +10,10 @@ export interface MentorCardData {
   avatarUrl?: string | null;
   country?: string | null;
   university?: string | null;
+  studyLevel?: string | null;
+  bio?: string | null;
   expertise: string[];
+  subjects?: string[];
   ratingAverage: number;
   ratingCount: number;
   sessionCount?: number;
