@@ -1,13 +1,22 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useCallback } from "react";
-import { X, ShieldCheck, Layers, Sparkles, ExternalLink } from "lucide-react";
+import { usePathname } from "next/navigation";
+import {
+  X,
+  ShieldCheck,
+  Shield,
+  Layers,
+  Sparkles,
+  Check,
+  ArrowUpRight,
+  ExternalLink,
+} from "lucide-react";
 
-const AUTHOR_NAME = "Your Name";
+const AUTHOR_NAME = "Md. Muhib Ullah Habib";
+const AUTHOR_URL = "https://muhibullahhabib.vercel.app/";
 const GITHUB_URL = ""; // optional, hide the link if empty
 const LINKEDIN_URL = ""; // optional, hide the link if empty
-
-const STORAGE_KEY = "studywise_info_popup_seen_v1";
 
 const WHAT_IT_DOES = [
   "Role-based dashboards for Students, Mentors and Admins",
@@ -52,9 +61,13 @@ function getFocusableElements(container: HTMLElement | null): HTMLElement[] {
 }
 
 export function ProjectInfoPopup() {
+  const pathname = usePathname();
+  const isHomepage = pathname === "/";
+
   const [isVisible, setIsVisible] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
+  const hasShownRef = useRef(false);
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -66,7 +79,7 @@ export function ProjectInfoPopup() {
     const reducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const delay = reducedMotion ? 0 : 200;
+    const delay = reducedMotion ? 0 : 250;
 
     if (closeTimeoutRef.current !== null) {
       window.clearTimeout(closeTimeoutRef.current);
@@ -78,24 +91,22 @@ export function ProjectInfoPopup() {
     }, delay);
   }, []);
 
-  // Show popup once after 5 seconds if localStorage flag is unset and storage is usable
+  // Show popup once per full page load after 5s on "/" only
   useEffect(() => {
-    let alreadySeen = false;
-    try {
-      alreadySeen = Boolean(window.localStorage.getItem(STORAGE_KEY));
-    } catch {
+    if (!isHomepage) {
+      if (closeTimeoutRef.current !== null) {
+        window.clearTimeout(closeTimeoutRef.current);
+        closeTimeoutRef.current = null;
+      }
+      setIsOpen(false);
+      setIsVisible(false);
       return;
     }
 
-    if (alreadySeen) return;
+    if (hasShownRef.current) return;
 
     const timerId = window.setTimeout(() => {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, "1");
-      } catch {
-        return;
-      }
-
+      hasShownRef.current = true;
       previousFocusRef.current =
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
@@ -108,9 +119,9 @@ export function ProjectInfoPopup() {
     return () => {
       window.clearTimeout(timerId);
     };
-  }, []);
+  }, [isHomepage]);
 
-  // Cleanup close animation timer if component unmounts while closing
+  // Cleanup close animation timer if component unmounts
   useEffect(() => {
     return () => {
       if (closeTimeoutRef.current !== null) {
@@ -119,7 +130,7 @@ export function ProjectInfoPopup() {
     };
   }, []);
 
-  // Lock body scroll, move initial focus into dialog, and trap Escape / Tab keys while visible
+  // Lock body scroll, move focus into dialog, and trap Escape / Tab while open
   useEffect(() => {
     if (!isVisible) return;
 
@@ -168,7 +179,7 @@ export function ProjectInfoPopup() {
     };
   }, [isVisible, handleClose]);
 
-  if (!isVisible) return null;
+  if (!isHomepage || !isVisible) return null;
 
   const hasAuthorLinks = Boolean(GITHUB_URL.trim() || LINKEDIN_URL.trim());
 
@@ -177,7 +188,7 @@ export function ProjectInfoPopup() {
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm transition-opacity duration-200 ${
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm transition-opacity duration-[250ms] ease-out sm:items-center sm:p-6 ${
         isOpen ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -187,135 +198,201 @@ export function ProjectInfoPopup() {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-raised transition-all duration-200 focus:outline-none sm:p-6 ${
-          isOpen ? "translate-y-0 scale-100 opacity-100" : "translate-y-2 scale-95 opacity-0"
+        className={`relative flex max-h-[92vh] w-full flex-col overflow-y-auto rounded-t-3xl border border-line bg-white shadow-raised ring-1 ring-ink/5 transition-all duration-[250ms] ease-out focus:outline-none sm:max-h-[88vh] sm:max-w-2xl sm:rounded-3xl lg:max-w-4xl ${
+          isOpen
+            ? "translate-y-0 scale-100 opacity-100"
+            : "translate-y-full opacity-0 sm:translate-y-3 sm:scale-95"
         }`}
       >
-        {/* Close Button */}
-        <button
-          ref={closeButtonRef}
-          type="button"
-          onClick={handleClose}
-          aria-label="Close"
-          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-ink-300 transition-colors duration-150 hover:bg-paper-muted hover:text-ink"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
+        {/* Sticky Header (always reachable on mobile & short landscape viewports) */}
+        <header className="sticky top-0 z-20 shrink-0 overflow-hidden bg-gradient-to-br from-sage-soft/60 via-white to-white">
+          <div className="h-1 w-full bg-gradient-to-r from-sage via-sage-text to-sage" />
 
-        {/* Header */}
-        <div className="pr-8">
-          <span className="badge badge-success text-label uppercase">
-            PORTFOLIO PROJECT
-          </span>
-          <h2
-            id={titleId}
-            className="mt-2.5 font-display !text-2xl !leading-tight font-extrabold tracking-tight text-ink"
+          {/* Subtle decorative circle behind Close button */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-sage/10 blur-2xl"
+          />
+
+          <div className="relative flex items-start justify-between gap-4 border-b border-line px-5 pb-4 pt-5 sm:px-8 sm:pb-5 sm:pt-6 lg:px-10 lg:pb-6 lg:pt-7">
+            <div className="min-w-0">
+              <span className="badge badge-success px-3 py-1 text-xs font-semibold tracking-widest uppercase">
+                PORTFOLIO PROJECT
+              </span>
+              <h2
+                id={titleId}
+                className="mt-3 font-display !text-3xl !leading-tight font-bold tracking-tight text-ink lg:!text-4xl"
+              >
+                StudyWise
+              </h2>
+              <p className="mt-1.5 text-base leading-relaxed text-ink-500 lg:text-lg break-words">
+                A mentorship marketplace connecting students with mentors already studying abroad.
+              </p>
+            </div>
+
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={handleClose}
+              aria-label="Close"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-500 transition-colors duration-150 hover:bg-ink/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 sm:h-10 sm:w-10"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </header>
+
+        {/* Body: 1 column on mobile/tablet, refined 2 columns on desktop */}
+        <div className="grid grid-cols-1 gap-6 px-5 py-6 sm:px-8 sm:py-7 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:py-8">
+          {/* Left Column: What it does + Tech stack */}
+          <div className="min-w-0 space-y-6 lg:col-span-7">
+            <section aria-label="What it does">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage-soft text-sage-text">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-semibold tracking-wider text-sage-text uppercase sm:text-[13px]">
+                  What it does
+                </span>
+              </div>
+
+              <ul className="mt-3.5 space-y-3 text-[15px] leading-relaxed text-ink sm:text-base lg:text-[17px]">
+                {WHAT_IT_DOES.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage-soft text-sage-text"
+                    >
+                      <Check className="h-3 w-3 stroke-[2.5]" />
+                    </span>
+                    <span className="min-w-0 break-words">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section aria-label="Tech stack">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage-soft text-sage-text">
+                  <Layers className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-semibold tracking-wider text-sage-text uppercase sm:text-[13px]">
+                  Tech stack
+                </span>
+              </div>
+
+              <div className="mt-3.5 flex flex-wrap gap-2">
+                {TECH_STACK.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-line bg-paper-muted px-3 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-sage/40 sm:text-sm"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          {/* Right Column: Highlighted Security Card */}
+          <section
+            aria-label="Security"
+            className="relative min-w-0 overflow-hidden rounded-2xl border border-sage/20 bg-sage-soft/40 p-5 sm:p-6 lg:col-span-5"
           >
-            StudyWise
-          </h2>
-          <p className="mt-1.5 text-p4 text-ink-500">
-            A mentorship marketplace connecting students with mentors already studying abroad.
-          </p>
+            {/* Subtle watermark shield */}
+            <Shield
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-5 -right-5 h-32 w-32 text-sage/10"
+            />
+
+            <div className="relative z-10">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage-soft text-sage-text">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-semibold tracking-wider text-sage-text uppercase sm:text-[13px]">
+                  Security
+                </span>
+              </div>
+
+              <ul className="mt-3.5 space-y-3 text-[15px] leading-relaxed text-ink sm:text-base lg:text-[17px]">
+                {SECURITY_MEASURES.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage-soft text-sage-text"
+                    >
+                      <Check className="h-3 w-3 stroke-[2.5]" />
+                    </span>
+                    <span className="min-w-0 break-words">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
         </div>
 
-        <div className="my-4 border-t border-line" />
+        {/* Full-Width Footer */}
+        <footer className="mt-auto border-t border-line bg-paper-muted/60 px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-8 sm:py-5 lg:px-10 lg:py-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div className="min-w-0 space-y-1.5">
+              <p className="text-sm leading-relaxed text-ink-500 sm:text-[15px] break-words">
+                Demo environment — seeded data; payments and email are provider-ready, not live.
+              </p>
 
-        {/* What it does */}
-        <section aria-label="What it does">
-          <div className="flex items-center gap-1.5 text-label uppercase text-sage-text">
-            <Sparkles className="h-3.5 w-3.5 text-sage" aria-hidden="true" />
-            <span>What it does</span>
-          </div>
-          <ul className="mt-2 space-y-1.5 text-p4 text-ink-700">
-            {WHAT_IT_DOES.map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage" aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Tech stack */}
-        <section aria-label="Tech stack" className="mt-4">
-          <div className="flex items-center gap-1.5 text-label uppercase text-sage-text">
-            <Layers className="h-3.5 w-3.5 text-sage" aria-hidden="true" />
-            <span>Tech stack</span>
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {TECH_STACK.map((tech) => (
-              <span
-                key={tech}
-                className="badge badge-neutral border border-line/70 px-2.5 py-0.5 text-p5 font-medium text-ink-700"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        {/* Security */}
-        <section aria-label="Security" className="mt-4">
-          <div className="flex items-center gap-1.5 text-label uppercase text-sage-text">
-            <ShieldCheck className="h-3.5 w-3.5 text-sage" aria-hidden="true" />
-            <span>Security</span>
-          </div>
-          <ul className="mt-2 space-y-1.5 text-p4 text-ink-700">
-            {SECURITY_MEASURES.map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-500" aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Footer note & Action */}
-        <div className="mt-5 border-t border-line pt-4">
-          <p className="text-p5 text-ink-500">
-            Demo environment — seeded data; payments and email are provider-ready, not live.
-          </p>
-
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-p5 text-ink-500">
-            <span>
-              Built by <strong className="font-semibold text-ink">{AUTHOR_NAME}</strong>
-            </span>
-            {hasAuthorLinks && (
-              <div className="flex items-center gap-3">
-                {GITHUB_URL.trim() && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-500 sm:text-base">
+                <span className="break-words">
+                  Built by{" "}
                   <a
-                    href={GITHUB_URL}
+                    href={AUTHOR_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-sage-text hover:underline"
+                    aria-label="Open Md. Muhib Ullah Habib's portfolio (opens in a new tab)"
+                    className="inline-flex items-center gap-1 rounded-sm font-semibold text-ink underline decoration-sage underline-offset-4 transition-colors duration-150 hover:text-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2"
                   >
-                    <span>GitHub</span>
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <span>{AUTHOR_NAME}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
                   </a>
-                )}
-                {LINKEDIN_URL.trim() && (
-                  <a
-                    href={LINKEDIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-sage-text hover:underline"
-                  >
-                    <span>LinkedIn</span>
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
+                </span>
+
+                {hasAuthorLinks && (
+                  <div className="flex items-center gap-3">
+                    {GITHUB_URL.trim() && (
+                      <a
+                        href={GITHUB_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[28px] items-center gap-1 font-medium text-sage-text transition-colors hover:text-ink hover:underline"
+                      >
+                        <span>GitHub</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    {LINKEDIN_URL.trim() && (
+                      <a
+                        href={LINKEDIN_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[28px] items-center gap-1 font-medium text-sage-text transition-colors hover:text-ink hover:underline"
+                      >
+                        <span>LinkedIn</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
+            </div>
 
-          <button
-            type="button"
-            onClick={handleClose}
-            className="btn-primary mt-4 w-full"
-          >
-            Explore the site
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={handleClose}
+              className="inline-flex h-12 min-h-[44px] w-full shrink-0 items-center justify-center rounded-full bg-ink px-7 text-[15px] font-semibold text-white shadow-card transition-all duration-200 hover:bg-sage active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 sm:text-base lg:w-auto"
+            >
+              Explore the site
+            </button>
+          </div>
+        </footer>
       </div>
     </div>
   );
